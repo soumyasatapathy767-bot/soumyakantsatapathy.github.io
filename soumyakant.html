@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Soumyakant Satapathy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --red: #c0152a;
+      --red-dark: #8b0f1e;
+      --red-glow: #e8203a;
+      --cream: #fdf6f0;
+      --dark: #111010;
+      --text: #2a2020;
+      --muted: #7a6060;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      right: -40px;
+      top: 0;
+      width: 80px;
+      height: 100%;
+      background: var(--dark);
+      clip-path: polygon(0 0, 0 100%, 100% 100%);
+      z-index: 3;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      margin-bottom: 32px;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 900;
+      color: white;
+      line-height: 1.05;
+      animation: fadeDown 0.7s ease 0.1s both;
+    }
+
+    .hero-name span {
+      color: var(--red-glow);
+      display: block;
+    }
+
+    .hero-desc {
+      margin-top: 28px;
+      font-size: 1.05rem;
+      color: #aaa;
+      line-height: 1.8;
+      max-width: 380px;
+      font-weight: 300;
+      animation: fadeDown 0.7s ease 0.2s both;
+    }
+
+    .hero-desc strong {
+      color: white;
+      font-weight: 500;
+    }
+
+    .cta-row {
+      margin-top: 48px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeDown 0.7s ease 0.3s both;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: white;
+    }
+    .btn-primary:hover { background: var(--red-glow); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 1px solid #444;
+    }
+    .btn-outline:hover { border-color: var(--red); color: var(--red); }
+
+    /* Right side */
+    .hero-right {
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 40px 60px 80px;
+      position: relative;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      animation: fadeUp 0.9s ease 0.4s both;
+    }
+
+    .avatar-circle {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red-dark), var(--red-glow));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      font-weight: 900;
+      color: white;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(192,21,42,0.35);
+    }
+
+    .avatar-circle::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 2px dashed rgba(192,21,42,0.3);
+      animation: spin 18s linear infinite;
+    }
+
+    .badge {
+      position: absolute;
+      bottom: 10px;
+      right: -20px;
+      background: white;
+      border: 2px solid var(--red);
+      border-radius: 40px;
+      padding: 8px 18px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--red);
+      letter-spacing: 1px;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    /* ── STATS ── */
+    .stats {
+      background: var(--red);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+    }
+
+    .stat {
+      padding: 48px 24px;
+      border-right: 1px solid rgba(255,255,255,0.15);
+      animation: fadeUp 0.6s ease both;
+    }
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: white;
+      line-height: 1;
+    }
+
+    .stat-label {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 60vh;
+    }
+
+    .about-text {
+      padding: 80px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--dark);
+      margin-bottom: 24px;
+    }
+
+    .section-title em {
+      color: var(--red);
+      font-style: normal;
+    }
+
+    .about-body {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--muted);
+      max-width: 440px;
+    }
+
+    .about-visual {
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .physics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .phys-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      padding: 24px 20px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: default;
+    }
+    .phys-card:hover {
+      background: rgba(192,21,42,0.15);
+      border-color: var(--red);
+      transform: translateY(-4px);
+    }
+
+    .phys-icon { font-size: 2rem; margin-bottom: 10px; }
+    .phys-name { font-size: 0.75rem; color: #aaa; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ── SKILLS ── */
+    .skills-section {
+      padding: 80px 60px;
+      background: var(--cream);
+    }
+
+    .skills-header { text-align: center; margin-bottom: 56px; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .skill-card {
+      background: white;
+      border: 1px solid #ece8e8;
+      padding: 32px 28px;
+      border-radius: 2px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--red);
+      transform: scaleY(0);
+      transition: transform 0.3s;
+      transform-origin: bottom;
+    }
+    .skill-card:hover::before { transform: scaleY(1); }
+    .skill-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+
+    .skill-icon { font-size: 1.8rem; margin-bottom: 14px; }
+    .skill-name { font-weight: 600; font-size: 1rem; margin-bottom: 8px; color: var(--dark); }
+    .skill-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── CONTACT ── */
+    .contact {
+      background: var(--dark);
+      padding: 80px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact::before {
+      content: 'CONTACT';
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-size: 18vw;
+      font-weight: 900;
+      color: rgba(255,255,255,0.02);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .contact .section-label { color: var(--red-glow); }
+    .contact .section-title { color: white; }
+
+    .contact-info {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #aaa;
+      font-size: 0.95rem;
+    }
+    .contact-item span:first-child { font-size: 1.3rem; }
+    .contact-item strong { color: white; display: block; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a0808;
+      text-align: center;
+      padding: 24px;
+      font-size: 0.8rem;
+      color: #555;
+      letter-spacing: 1px;
+    }
+    footer span { color: var(--red); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 60px 32px; }
+      .hero-left::after { display: none; }
+      .hero-right { padding: 48px 32px; }
+      .about { grid-template-columns: 1fr; }
+      .about-visual { min-height: 300px; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding: 32px; }
+      .skills-section { padding: 60px 24px; }
+      .contact { padding: 60px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="tag">Physics Honours</div>
+      <h1 class="hero-name">
+        Soumyakant
+        <span>Satapathy</span>
+      </h1>
+      <p class="hero-desc">
+        A <strong>dedicated Physics student</strong> at Ravenshaw University, Cuttack — passionate about understanding the universe, one equation at a time.
+      </p>
+      <div class="cta-row">
+        <a href="#about" class="btn btn-primary">About Me</a>
+        <a href="#contact" class="btn btn-outline">Contact</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="avatar-wrap">
+        <div class="avatar-circle">S</div>
+        <div class="badge">⚡ Physics Honours</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-num">B.Sc</div>
+      <div class="stat-label">Physics Honours</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">RU</div>
+      <div class="stat-label">Ravenshaw University</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Dedication</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-text">
+      <div class="section-label">Who I Am</div>
+      <h2 class="section-title">A Very <em>Good Student</em> of Physics</h2>
+      <p class="about-body">
+        I am Soumyakant Satapathy, a B.Sc. Physics Honours student at the prestigious Ravenshaw University, Cuttack, Odisha. I am passionate about the fundamental laws of nature — from quantum mechanics to electromagnetism. I believe in working hard, staying curious, and growing every single day.
+      </p>
+    </div>
+    <div class="about-visual">
+      <div class="physics-grid">
+        <div class="phys-card">
+          <div class="phys-icon">⚛️</div>
+          <div class="phys-name">Quantum</div>
+        </div>
+        <div class="phys-card">
+          <div class="phys-icon">🔭</div>
+          <div class="phys-name">Optics</div>
+        </div>
+        <div class="phys-card">
+          <div class="phys-icon">⚡</div>
+          <div class="phys-name">Electro</div>
+        </div>
+        <div class="phys-card">
+          <div class="phys-icon">🌊</div>
+          <div class="phys-name">Waves</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills-section" id="skills">
+    <div class="skills-header">
+      <div class="section-label">What I Bring</div>
+      <h2 class="section-title" style="text-align:center;">My <em>Strengths</em></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">📐</div>
+        <div class="skill-name">Strong Analytical Thinking</div>
+        <div class="skill-desc">Ability to break down complex problems using Physics and Mathematics principles.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📚</div>
+        <div class="skill-name">Academic Excellence</div>
+        <div class="skill-desc">Consistently performing well in B.Sc. Physics Honours at Ravenshaw University.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔬</div>
+        <div class="skill-name">Scientific Curiosity</div>
+        <div class="skill-desc">Always exploring new topics — from nanotechnology to quantum mechanics.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💡</div>
+        <div class="skill-name">Quick Learner</div>
+        <div class="skill-desc">Able to grasp new concepts quickly and apply them in practical situations.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Let's <em style="color:var(--red-glow)">Connect</em></h2>
+    <div class="contact-info">
+      <div class="contact-item">
+        <span>📍</span>
+        <div>
+          <strong>Location</strong>
+          Keonjhar, Odisha, India
+        </div>
+      </div>
+      <div class="contact-item">
+        <span>🎓</span>
+        <div>
+          <strong>University</strong>
+          Ravenshaw University, Cuttack
+        </div>
+      </div>
+      <div class="contact-item">
+        <span>📧</span>
+        <div>
+          <strong>Email</strong>
+          soumyakant@email.com
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Made with <span>♥</span> — Soumyakant Satapathy &copy; 2026
+  </footer>
+
+</body>
+</html>
